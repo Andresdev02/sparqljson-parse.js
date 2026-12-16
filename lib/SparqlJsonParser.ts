@@ -145,8 +145,9 @@ export class SparqlJsonParser {
         value = this.dataFactory.blankNode(rawValue.value);
         break;
       case 'literal':
-        if (rawValue['xml:lang']) {
-          const language = rawValue['xml:lang'];
+        // Virtuoso uses the non-spec-compliant 'lang' key instead of 'xml:lang'
+        if (rawValue['xml:lang'] || rawValue.lang) {
+          const language = rawValue['xml:lang'] || rawValue.lang;
           const direction = rawValue['its:dir'];
           value = this.dataFactory.literal(rawValue.value, { language, direction });
         } else if (rawValue.datatype) {
